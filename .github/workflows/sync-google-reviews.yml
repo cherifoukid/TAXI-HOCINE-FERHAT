@@ -1,0 +1,60 @@
+name: Sync Google Reviews Daily
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  sync-reviews:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Sync Google Maps reviews
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: node scripts/sync-google-reviews.mjs
+
+      - name: Check for updates
+        id: git_check
+        run: |
+          if [ -n "$(git status --porcelain public/google-reviews.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated reviews to main
+        if: steps.git_check.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/google-reviews.json
+          git commit -m "chore: mise a jour automatique des avis Google"
+          git push
+
+      - name: Install dependencies and build if updated
+        if: steps.git_check.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy updated site to gh-pages branch
+        if: steps.git_check.outputs.changed == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist

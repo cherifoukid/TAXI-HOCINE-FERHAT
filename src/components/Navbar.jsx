@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Phone, MessageCircle, ShieldCheck, MapPin, Menu, X, Plane, HeartPulse } from "lucide-react";
+import { Phone, MessageCircle, ShieldCheck, MapPin, Menu, X, Plane, HeartPulse, Star } from "lucide-react";
 import { DRIVER_INFO } from "../data/taxiData";
 
 export default function Navbar({ onSelectMode }) {
@@ -54,6 +54,9 @@ export default function Navbar({ onSelectMode }) {
           <button type="button" className="nav-link" onClick={() => handleNavClick("tarifs")}>
             Forfaits & Trajets
           </button>
+          <button type="button" className="nav-link" onClick={() => handleNavClick("avis-google")}>
+            <Star size={14} className="icon-gold" /> Avis Google
+          </button>
           <button type="button" className="nav-link" onClick={() => handleNavClick("faq")}>
             FAQ
           </button>
@@ -106,6 +109,9 @@ export default function Navbar({ onSelectMode }) {
             </button>
             <button type="button" onClick={() => handleNavClick("tarifs")}>
               Forfaits Orly, Paris & CDG
+            </button>
+            <button type="button" onClick={() => handleNavClick("avis-google")}>
+              <Star size={18} className="icon-gold" /> Google Maps & Avis Clients (5,0 ★)
             </button>
             <button type="button" onClick={() => handleNavClick("secteur")}>
               Zone Val-de-Marne (94) & Orly (94310)

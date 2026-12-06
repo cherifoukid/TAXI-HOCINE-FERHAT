@@ -21,6 +21,7 @@ import BookingWidget from "./components/BookingWidget";
 import BreakShowcase from "./components/BreakShowcase";
 import CpamSection from "./components/CpamSection";
 import PopularRoutes from "./components/PopularRoutes";
+import GoogleReviewsSection from "./components/GoogleReviewsSection";
 import LegalModals from "./components/LegalModals";
 import { DRIVER_INFO, FAQ_ITEMS } from "./data/taxiData";
 
@@ -179,6 +180,9 @@ export default function App() {
 
       {/* POPULAR ROUTES & OFFICIAL FARES */}
       <PopularRoutes onSelectRoute={handleSelectRoute} />
+
+      {/* GOOGLE MAPS & VERIFIED REVIEWS */}
+      <GoogleReviewsSection />
 
       {/* LOCAL PERIMETER SECTION (ORLY, 94 & LONG DISTANCES) */}
       <section className="section perimeter-section" id="secteur">
@@ -339,6 +343,16 @@ export default function App() {
               <li>
                 <MapPin size={15} className="icon-gold" />
                 <span>{DRIVER_INFO.baseCity}</span>
+              </li>
+              <li>
+                <Star size={15} className="icon-gold" fill="currentColor" />
+                <a
+                  href={DRIVER_INFO.googleMaps.shortUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Fiche Google Maps & Avis (5,0 ★)
+                </a>
               </li>
               <li>
                 <CreditCard size={15} className="icon-gold" />

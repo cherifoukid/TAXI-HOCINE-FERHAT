@@ -1,0 +1,22 @@
+{
+  "businessName": "FERHAT HOCINE",
+  "address": "07 All. Eugène Labiche, 94310 Orly",
+  "rating": 5.0,
+  "userRatingCount": 2,
+  "googleMapsUrl": "https://maps.app.goo.gl/WnBchRtWibUntRxD6?g_st=ic",
+  "lastUpdated": "2026-12-06",
+  "reviews": [
+    {
+      "author": "Noémie Huy",
+      "rating": 5,
+      "date": "Novembre 2026",
+      "text": "Je recommande fortement, Très professionnel , voiture très propre et spacieuse."
+    },
+    {
+      "author": "Mobarek Yasmine",
+      "rating": 5,
+      "date": "Novembre 2026",
+      "text": "Le chauffeur et très professionnel et vraiment sérieux ."
+    }
+  ]
+}

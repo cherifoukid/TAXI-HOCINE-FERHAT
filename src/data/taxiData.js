@@ -10,6 +10,30 @@ export const DRIVER_INFO = {
   phoneHref: "tel:+33678901040",
   whatsappNumber: "33678901040",
   email: "fermekla2000@gmail.com",
+  googleMaps: {
+    businessName: "FERHAT HOCINE",
+    category: "Service de taxi",
+    address: "07 All. Eugène Labiche, 94310 Orly",
+    shortUrl: "https://maps.app.goo.gl/WnBchRtWibUntRxD6?g_st=ic",
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2630.774186354405!2d2.4022371000000002!3d48.74801019999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x45dd5e21eb0da5c1%3A0x13a489e1ef215b68!2sFERHAT%20HOCINE!5e0!3m2!1sfr!2sfr!4v1796565263669!5m2!1sfr!2sfr",
+    defaultRating: 5.0,
+    defaultReviewCount: 2,
+    fallbackReviews: [
+      {
+        author: "Noémie Huy",
+        rating: 5,
+        date: "Novembre 2026",
+        text: "Je recommande fortement, Très professionnel , voiture très propre et spacieuse."
+      },
+      {
+        author: "Mobarek Yasmine",
+        rating: 5,
+        date: "Novembre 2026",
+        text: "Le chauffeur et très professionnel et vraiment sérieux ."
+      }
+    ]
+  },
   vehicleName: "Toyota RAV4 Hybride",
   vehicleCategory: "SUV / Break Hybride Spacieux & Grand Coffre",
   vehicleSpecs: {
